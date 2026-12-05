@@ -1,4 +1,7 @@
 /* Calico Media marketing site */
+.nav-menu-overlay {
+  display: none;
+}
 
 :root {
   --ink: #1f1a17;
@@ -31,7 +34,12 @@ html {
 
 body {
   margin: 0;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
   font-weight: 400;
   font-size: 17px;
   line-height: 1.6;
@@ -168,7 +176,13 @@ img {
   width: 34px;
   height: 34px;
   border-radius: 10px;
-  background: linear-gradient(135deg, var(--orange) 0%, var(--orange) 50%, var(--ink) 50%, var(--ink) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--orange) 0%,
+    var(--orange) 50%,
+    var(--ink) 50%,
+    var(--ink) 100%
+  );
 }
 
 .nav-links {
@@ -187,7 +201,7 @@ img {
 }
 
 .nav-links a:hover,
-.nav-links a[aria-current='page'] {
+.nav-links a[aria-current="page"] {
   color: var(--orange-dark);
 }
 
@@ -202,7 +216,13 @@ img {
 }
 
 .site-header--home .logo-mark {
-  background: linear-gradient(135deg, var(--orange) 0%, var(--orange) 50%, var(--white) 50%, var(--white) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--orange) 0%,
+    var(--orange) 50%,
+    var(--white) 50%,
+    var(--white) 100%
+  );
 }
 
 .site-header--home .container {
@@ -279,6 +299,10 @@ img {
   display: block;
 }
 
+.hero-media-col {
+  display: none;
+}
+
 /* Trust strip */
 
 .trust {
@@ -348,7 +372,7 @@ img {
 }
 
 .check-list li::before {
-  content: '';
+  content: "";
   position: absolute;
   left: 0;
   top: 6px;
@@ -467,7 +491,7 @@ img {
 }
 
 .icon-dot::after {
-  content: '';
+  content: "";
   position: absolute;
   inset: 13px;
   border-radius: 50%;
@@ -755,6 +779,10 @@ img {
   padding-top: 24px;
 }
 
+.nav-menu-button {
+  display: none;
+}
+
 @media (max-width: 768px) {
   h1 {
     font-size: 40px;
@@ -788,8 +816,142 @@ img {
   }
 
   .footer-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    text-align: center;
   }
+
+  .nav-links {
+    display: none;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 28px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .hero-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 56px;
+  }
+
+  .hero-image {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radius);
+    display: block;
+  }
+
+  .hero-media {
+    display: none;
+  }
+
+  .hero-media-col {
+    display: block;
+  }
+
+  .nav-menu-button {
+    display: block;
+    background: transparent;
+    border: 0;
+    color: var(--white);
+    font-size: 32px;
+    cursor: pointer;
+  }
+
+  .nav-menu:hover {
+    color: var(--orange);
+  }
+
+  .nav-menu-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 99;
+  }
+
+  .nav-menu {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    width: calc(80%);
+    top: 0;
+    left: 0;
+    height: 100%;
+    z-index: 100;
+  }
+
+  .nav-menu-links {
+    padding-top: 64px;
+    position: relative;
+  }
+
+  .nav-menu-links li a {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 24px;
+    font-size: 30px;
+    text-decoration: none;
+    border: none;
+    text-align: center;
+  }
+
+  .nav-menu-links .btn {
+    border-radius: 0;
+    width: 100%;
+  }
+
+  .nav-close-button {
+    background: transparent;
+    border: 0;
+    color: var(--ink);
+    font-size: 32px;
+    cursor: pointer;
+    align-self: flex-end;
+    margin: 12px 24px 0 0;
+    top: 2px;
+    right: 2px;
+    position: absolute;
+  }
+
+  .line {
+    height: 1px;
+    padding-left: 24px;
+    padding-right: 24px;
+    background: black;
+  }
+
+  .nav-menu-overlay.menu-open {
+    display: block;
+  }
+
+  .footer-logo-wrapper {
+    grid-column: 1 / -1;
+    max-width: 400px;
+    width: 100%;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .footer-logo-wrapper .logo {
+    justify-content: center;
+  }
+
+  .footer-bottom {
+    text-align: center;
+  }
+
+.logo.menu-logo {
+    position: absolute;
+    top: 12px;
+    left: 16px;
+}
 }
 
 @media (max-width: 480px) {
@@ -807,5 +969,23 @@ img {
 
   .footer-grid {
     grid-template-columns: 1fr;
+  }
+
+  .playbook-grid {
+    display: flex;
+    flex-direction: column;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+
+  .nav-close-button {
+    background: transparent;
+    border: 0;
+    color: var(--ink);
+    font-size: 24px;
+    cursor: pointer;
+    top: 2px;
+    right: 2px;
+    position: absolute;
   }
 }
