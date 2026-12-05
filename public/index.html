@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
+  <script src="js/index.js" defer></script>
 </head>
 <body>
   <header class="site-header site-header--home">
@@ -21,15 +22,40 @@
           <li><a href="pricing.html">Pricing</a></li>
           <li><a href="about.html">About</a></li>
           <li><a href="contact.html">Contact</a></li>
-          <li><a class="btn" href="contact.html">Book a demo</a></li>
+          <li><a class="btn" href="contact.html">Book a demo</a></li>         
         </ul>
+        <button class="nav-menu-button" onClick="toggleMenu()">☰</button>
       </nav>
     </div>
   </header>
 
   <main>
+    <div class="nav-menu-overlay">
+      <div class="nav-menu">
+        <div class="nav-menu-links">
+          <div class="line"></div>
+          <li><a href="#playbook">Growth playbook</a></li>
+          <div class="line"></div>
+          <li><a href="features.html">Features</a></li>
+          <div class="line"></div>
+          <li><a href="pricing.html">Pricing</a></li>
+          <div class="line"></div>
+          <li><a href="about.html">About</a></li>
+          <div class="line"></div>
+          <li><a href="contact.html">Contact</a></li>
+          <div class="line"></div>
+          <li><a class="btn" href="contact.html">Book a demo</a></li>  
+          <div class="line"></div>
+          <button class="nav-close-button" onClick="toggleMenu()">X</button>
+          <a class="logo menu-logo" href="index.html"><span class="logo-mark"></span>Calico Media</a>
+        </div>
+      </div>
+      </div>
     <section class="hero">
       <div class="container hero-inner">
+        <div class="hero-media-col">
+          <img class="hero-image" src="images/hero-weekly-plan.jpg" alt="A business owner at her desk with a laptop and an open planner">
+        </div>
         <div class="hero-text">
           <span class="eyebrow">Growth planning for local businesses</span>
           <h1>Grow your customer base with goals you can actually hit.</h1>
@@ -153,9 +179,11 @@
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
+        <div class="footer-logo-wrapper">
         <div>
           <a class="logo" href="index.html"><span class="logo-mark"></span>Calico Media</a>
           <p>Growth planning for local businesses. Specific goals, a realistic plan, and a weekly check-in that keeps you honest.</p>
+        </div>
         </div>
         <div>
           <h4>Product</h4>
