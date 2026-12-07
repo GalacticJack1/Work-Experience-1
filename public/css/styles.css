@@ -755,6 +755,14 @@ img {
   padding-top: 24px;
 }
 
+.honeypot {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
 @media (max-width: 768px) {
   h1 {
     font-size: 40px;

@@ -10,9 +10,24 @@ app.use(express.urlencoded({ extended: false }));
 app.use(express.static(path.join(__dirname, '..', 'public'), { extensions: ['html'] }));
 
 app.post('/contact', (req, res) => {
+
+  const website = req.body.website;
+  const formTime = Number(req.body.formTime);
+  const elapsedTime = Date.now() - formTime;
+
+  if (website) {
+    return res.json({ ok: true });
+  }
+
+  if (!Number.isFinite(formTime) || formTime <= 0 || elapsedTime < 3000) {
+    return res.json({ ok: true });
+  }
+
+
   const name = (req.body.name || '').trim();
   const email = (req.body.email || '').trim();
   const message = (req.body.message || '').trim();
+
 
   if (!name || !email || !message) {
     return res.status(400).json({ ok: false, error: 'Please fill in your name, email and message.' });
